@@ -1,0 +1,232 @@
+/* Custom Styles for Obsidian AI Active Recall & Spaced Repetition */
+
+.ai-recall-modal {
+  padding: 1.5rem;
+  max-width: 620px;
+  width: 100%;
+}
+
+.ai-recall-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--text-accent), var(--interactive-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ai-recall-instruction {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+.ai-recall-textarea {
+  width: 100%;
+  height: 200px;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-primary-alt);
+  color: var(--text-normal);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  line-height: 1.5;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ai-recall-textarea:focus {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 3px rgba(var(--interactive-accent-rgb), 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ai-recall-button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.ai-recall-button-container.end {
+  margin-top: 2rem;
+}
+
+.ai-recall-button {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ai-recall-button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.ai-recall-button:active {
+  transform: translateY(0);
+}
+
+.ai-recall-button.primary {
+  background: linear-gradient(135deg, var(--interactive-accent), var(--interactive-accent-hover));
+  color: #ffffff !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.ai-recall-button.secondary {
+  background-color: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+/* Loading State */
+.ai-recall-loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.ai-recall-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--background-modifier-border);
+  border-top: 4px solid var(--interactive-accent);
+  border-radius: 50%;
+  animation: ai-recall-spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+.ai-recall-loading-text {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  text-align: center;
+  animation: ai-recall-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ai-recall-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ai-recall-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Results State */
+.ai-recall-score-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ai-recall-score-badge {
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  color: #ffffff !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ai-recall-score-badge.score-high {
+  background: linear-gradient(135deg, #10b981, #059669);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ai-recall-score-badge.score-medium {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ai-recall-score-badge.score-low {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ai-recall-due-info {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ai-recall-feedback-box {
+  background-color: var(--background-primary-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.ai-recall-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--text-normal);
+}
+
+.ai-recall-feedback-text {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--text-normal);
+  margin: 0;
+}
+
+.ai-recall-details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ai-recall-section-sub {
+  font-size: 0.98rem;
+  font-weight: 650;
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  color: var(--text-muted);
+}
+
+.ai-recall-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ai-recall-list li {
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.ai-recall-item-correct {
+  border-left: 4px solid #10b981;
+  background-color: rgba(16, 185, 129, 0.08);
+  color: var(--text-normal);
+}
+
+.ai-recall-item-missing {
+  border-left: 4px solid #f59e0b;
+  background-color: rgba(245, 158, 11, 0.08);
+  color: var(--text-normal);
+}
+
+.ai-recall-item-misconception {
+  border-left: 4px solid #ef4444;
+  background-color: rgba(239, 68, 68, 0.08);
+  color: var(--text-normal);
+}

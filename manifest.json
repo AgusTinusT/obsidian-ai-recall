@@ -1,0 +1,8 @@
+{
+  "id": "obsidian-ai-recall",
+  "name": "AI Active Recall & Spaced Repetition",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Local-first active recall review tool powered by AI semantic evaluation.",
+  "isDesktopOnly": false
+}
